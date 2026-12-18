@@ -1,0 +1,22 @@
+PANDUAN MENJALANKAN ci3_auth (PBD Pertemuan 11 - Session, Pertemuan 12-13 - AJAX dan JSON)
+
+1. Ekstrak folder ci3_auth ke C:\xampp\htdocs\  (nama folder harus ci3_auth,
+   karena base_url = http://localhost/ci3_auth/).
+2. Nyalakan Apache dan MySQL di XAMPP.
+3. Buka http://localhost/phpmyadmin > tab SQL (atau Import) > jalankan db_ci3_auth.sql.
+4. Buka http://localhost/ci3_auth/index.php/register untuk mendaftar,
+   lalu login di http://localhost/ci3_auth/index.php/login.
+
+Halaman: /register, /login, /dashboard, /logout, /forgot-password, /reset-password/<token>
+Forgot password = simulasi: link reset tampil di halaman (flashdata), tidak ada email.
+
+FITUR AJAX DAN JSON (Pertemuan 12-13)
+- Halaman  : http://localhost/ci3_auth/index.php/mahasiswa  (harus login; ada tombol di Dashboard)
+- Database : db_ci3_auth.sql sudah memuat tabel mahasiswa + 5 data contoh.
+             Jika database SUDAH diimport sebelumnya, jalankan db_mahasiswa_tambahan.sql saja.
+- Endpoint JSON:
+    GET  /mahasiswa/get_mahasiswa/<id>  -> {"id":..,"nim":..,"nama":..,"email":..} atau {"error":"Data tidak ditemukan"}
+    POST /mahasiswa/update              -> {"status":true,"pesan":"Data berhasil diperbarui","csrf_hash":".."}
+- File     : controllers/Mahasiswa.php, models/Mahasiswa_model.php,
+             views/mahasiswa/index.php, assets/js/jquery.min.js (jQuery 3.7.1 lokal)
+- Catatan  : csrf_protection aktif, jadi AJAX POST mengirim token CSRF dan memperbarui token dari respons.
